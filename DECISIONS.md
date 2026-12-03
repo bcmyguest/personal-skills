@@ -38,8 +38,8 @@ other machines or in ticket systems. Treat the method skills as a first cut on t
 
 | Question | Decision |
 | --- | --- |
-| Machine checks before reading threads | Step 3 runs the repo's verify command and the oncebitten gate first; gate findings are batch items that need no thread reply |
-| Proof of a pass | Step 6 records verify in the PR description between `harness:verify` markers; merge-ready needs the recorded sha to equal the head sha and `exit=0` |
+| Machine checks before reading threads | Step 3 runs the repo's verify command and the oncebitten gate first; gate results sort into the existing buckets and need no thread reply |
+| Proof of a pass | Step 4 records verify in the PR description between `harness:verify` markers before each push; merge-ready needs the recorded sha to equal the head sha and `exit=0` |
 | Roundup answers as rules | A general rule in an answer goes to `oncebitten:new-rule`, or to the report as a proposed rule |
 
 ## Tests

@@ -8,7 +8,7 @@ Read only your forge's section. Flags drift between CLI versions; confirm with `
 
 - The PR: `gh pr view [<number> | <url>] --json number,url,state,baseRefName,headRefName,mergeable,reviewDecision`; no argument means the current branch. Check out its head: `gh pr checkout <number>`
 - Top-level comments and review summaries: `gh pr view --json comments,reviews`
-- Description: read `gh pr view <number> --json body`; write `gh pr edit <number> --body-file <file>`
+- Description: read `gh pr view <number> --json body --jq .body`; write `gh pr edit <number> --body-file <file>`
 - Inline threads with resolved state (`gh pr view` omits it; use GraphQL):
 
   ```bash
@@ -35,7 +35,7 @@ Read only your forge's section. Flags drift between CLI versions; confirm with `
 `glab api` expands `:id` to the current project.
 
 - The MR: `glab mr view [<iid> | <branch>] --output json` (fields `iid`, `state`, `target_branch`, `source_branch`, `has_conflicts`); no argument means the current branch. From a link, the `iid` is the number after `/-/merge_requests/`. Check out its head: `glab mr checkout <iid>`
-- Description: read `glab mr view <iid> --output json` (field `description`); write `glab mr update <iid> --description "$(cat <file>)"`, or `--description-file <file>`
+- Description: read `glab mr view <iid> --output json` (field `description`); write `glab mr update <iid> --description-file <file>` (glab before August 2026: `--description "$(cat <file>)"`)
 - All discussions: `glab api "projects/:id/merge_requests/<iid>/discussions?per_page=100"`. An open thread has a note with `resolvable: true` and `resolved: false`; notes with `resolvable: false` and `system: false` are top-level comments.
 - Reply in a thread: `glab api -X POST "projects/:id/merge_requests/<iid>/discussions/<discussion-id>/notes" -f body='...'`
 - Resolve a thread: `glab api -X PUT "projects/:id/merge_requests/<iid>/discussions/<discussion-id>?resolved=true"`
@@ -52,7 +52,7 @@ Read only your forge's section. Flags drift between CLI versions; confirm with `
 Needs the extension: `az extension add --name azure-devops`. Organization and project come from `az devops configure --defaults` or `--org` / `--project`.
 
 - The PR: `az repos pr show --id <id>`, or for the current branch `az repos pr list --source-branch <branch> --status active`. From a link, the id is the number after `/pullrequest/`. Check out its head: `az repos pr checkout --id <id>`
-- Description: read `az repos pr show --id <id> --query description -o tsv`; write `az repos pr update --id <id> --description "$(cat <file>)"`. Each value passed to `--description` becomes a new line.
+- Description: read `az repos pr show --id <id> --query description -o tsv`; write `az repos pr update --id <id> --description @<file>` (az replaces an `@<path>` value with the file's content). At most 4000 characters: shorten the output tail to fit.
 - Threads (no first-class command):
 
   ```bash

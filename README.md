@@ -84,7 +84,7 @@ Session helpers — starting a new repo from your GitHub template repos, trackin
 | `watchlist` | Track upstream GitHub issues, PRs, and releases |
 | `assign-mr-reviewers` | Assign CODEOWNERS reviewers to your open GitLab MRs |
 | `judge-pr` | One-shot PR verdict from a fresh strong-model subagent — bulk-approve fixes, agree/disagree judgment calls, applyable patches |
-| `babysit-pr` | Work an open PR/MR on GitHub, GitLab, or Azure DevOps — batch small review fixes, round up design questions, fix failing jobs, restack |
+| `babysit-pr` | Work an open PR/MR on GitHub, GitLab, or Azure DevOps — batch small review fixes, round up design questions, fix failing jobs, run verify and the oncebitten gate, record verify in the description, restack |
 
 ### Rust
 
