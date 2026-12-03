@@ -34,6 +34,14 @@ other machines or in ticket systems. Treat the method skills as a first cut on t
 | Decisions inside a team | The `decide` step asks its round by `wteam block`; answers return as a `wteam requeue --note`, which resumes the same step |
 | Team node prompts | wteam appends a node's `prompt=` to the agent's role prompt, keeping the verdict protocol |
 
+## Choices, 2026-12-03 (babysit-pr)
+
+| Question | Decision |
+| --- | --- |
+| Machine checks before reading threads | Step 3 runs the repo's verify command and the oncebitten gate first; gate findings are batch items that need no thread reply |
+| Proof of a pass | Step 6 records verify in the PR description between `harness:verify` markers; merge-ready needs the recorded sha to equal the head sha and `exit=0` |
+| Roundup answers as rules | A general rule in an answer goes to `oncebitten:new-rule`, or to the report as a proposed rule |
+
 ## Tests
 
 Existing tests are protected. A test an agent added in the current change may be removed
