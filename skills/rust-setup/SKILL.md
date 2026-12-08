@@ -98,8 +98,10 @@ GitHub-Actions `${{ … }}` expressions and cliff.toml's Tera template.
   (canonical texts, copyright line = current year + author). Single license →
   one `LICENSE` file.
 - Work through every `<!-- DELETE … -->` / `<!-- KEEP … -->` marker in
-  `README.md` and `CLAUDE.md` — they mark the branch-dependent blocks (badges,
+  `README.md` — they mark the branch-dependent blocks (badges,
   install methods, Releases section wording).
+- Run the **agent-docs-setup** skill for `AGENTS.md`, the PR template, the
+  ADR template and the `agents-md-length` hook. Pass it this rule: never bump the `Cargo.toml` version in a PR, git-cliff derives it from Conventional Commits.
 - `Cargo.toml`: fill `keywords` / `categories` (or leave empty), and drop the
   `authors`-adjacent metadata you don't want.
 
@@ -163,16 +165,15 @@ workflow via `workflow_dispatch`, which republishes the latest tag idempotently.
 
 - Confirm the `ci` and `release` runs are green and Dependabot is active
   (Insights → Dependency graph → Dependabot).
-- The repo's `CLAUDE.md` ships as a skeleton — once real code replaces the
-  mock, rewrite the description and add an Architecture section (`/init`
-  drafts it); `AGENTS.md` just includes `CLAUDE.md`.
+- Once real code replaces the mock, rewrite the description line in
+  `AGENTS.md`; architecture detail goes in `docs/`, linked from it.
 
 ## Checklist
 
 - [ ] decisions asked (name, slug, description, type, license, releases, crates.io)
 - [ ] base layer + crate-type layer + release variant copied, nothing retyped; pre-commit config assembled from pre-commit-setup fragments + the Rust layer
 - [ ] placeholder pass done; `grep -rF '{{'` shows only `${{ }}` / Tera hits
-- [ ] LICENSE file(s) written; all `<!-- DELETE/KEEP -->` markers resolved
+- [ ] LICENSE file(s) written; all `<!-- DELETE/KEEP -->` markers resolved; agent-docs-setup run
 - [ ] `pre-commit autoupdate --freeze` run; action majors checked; `Cargo.lock` committed
 - [ ] fmt + clippy + test green; hooks installed (pre-commit **and** commit-msg); first commit conventional
 - [ ] crates.io (if publishing): bootstrap publish → token revoked → trusted publisher registered → *Require Trusted Publishing* enabled

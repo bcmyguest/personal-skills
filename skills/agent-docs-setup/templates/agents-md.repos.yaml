@@ -1,0 +1,8 @@
+  - repo: local
+    hooks:
+      # Every agent session loads AGENTS.md; detail belongs in docs/.
+      - id: agents-md-length
+        name: AGENTS.md is 20 lines or fewer
+        entry: python scripts/check_agents_md_length.py
+        language: python
+        files: ^AGENTS\.md$
