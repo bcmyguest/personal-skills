@@ -23,7 +23,7 @@ Map the open choices as a tree, ask every unblocked one at once, record the answ
 
 ## Deliverable
 
-A decision record: question, options with costs, answer, and the round it was settled in. Then the plan that follows from it.
+The questions and their answers, in the order a reader needs them. Each entry gives the question, the answer and its reason, and the options considered with what each would have cost. Open with what the work is and why, not with how it was decided: no status line, round numbers, dates, or decision table. Then the plan that follows from the answers.
 
 ## Boundaries
 
@@ -31,7 +31,7 @@ Plan only. Implementation waits for the decisions it depends on, and nothing els
 
 ## Next
 
-- `independent-review` (suggested): the decision record, for a fresh-context read.
-- `to-spec` (suggested): the decision record, when the work needs a written spec.
+- `independent-review` (suggested): the questions and answers, for a fresh-context read.
+- `to-spec` (suggested): the questions and answers, when the work needs a written spec.
 
 Downstream of that, `to-spec` hands a spec to `to-tickets`, whose tickets run in `wteam` or, for one-off work, `implement`.
