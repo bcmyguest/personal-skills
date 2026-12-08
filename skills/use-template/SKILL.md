@@ -44,7 +44,7 @@ template instead of creating a repo.
    It replaces the template name in contents and paths, fills the description,
    takes the owner from `origin`, strips the README's template section and
    deletes itself. Done when `scripts/init.sh` is gone.
-4. Run the template's checks (listed under **Commands** in its `CLAUDE.md`);
+4. Run the template's checks (listed in its `AGENTS.md`, or under **Commands** in an older template's `CLAUDE.md`);
    all pass before the first commit.
 5. Commit `chore: init from TEMPLATE`, push, and install hooks:
    ```bash

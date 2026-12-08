@@ -123,8 +123,10 @@ bump them together (the Dockerfile explains why the venv breaks otherwise).
 - Write the `LICENSE` file for the chosen SPDX expression (canonical text,
   copyright line = current year + author).
 - Work through every `<!-- DELETE … -->` / `<!-- KEEP … -->` marker in
-  `README.md` and `CLAUDE.md` — they mark the branch-dependent blocks
+  `README.md` — they mark the branch-dependent blocks
   (badges, install methods, Build & validate, Releases wording).
+- Run the **agent-docs-setup** skill for `AGENTS.md`, the PR template, the
+  ADR template and the `agents-md-length` hook. Pass it these rules: run Python only through uv, never bare `python`, `pip` or `pytest`; never bump the version in a PR, git-cliff derives it from Conventional Commits.
 - Verify the three `.gitignore` invariants survived (the shipped file
   documents them: `.python-version` committed; `.venv/` and `__pycache__/`
   ignored at any depth, no leading slash):
@@ -195,9 +197,8 @@ via `workflow_dispatch`, which republishes the latest tag idempotently.
 
 - Confirm the `ci` and `release` runs are green and Dependabot is active
   (Insights → Dependency graph → Dependabot).
-- The repo's `CLAUDE.md` ships as a skeleton — once real code replaces the
-  mock, rewrite the description and add an Architecture section (`/init`
-  drafts it); `AGENTS.md` just includes `CLAUDE.md`.
+- Once real code replaces the mock, rewrite the description line in
+  `AGENTS.md`; architecture detail goes in `docs/`, linked from it.
 
 ## Checklist
 
@@ -205,7 +206,7 @@ via `workflow_dispatch`, which republishes the latest tag idempotently.
 - [ ] `uv init --package` run (script → bare init, skill over); base + package + pyproject variant (+ service, + release) copied, nothing retyped; pre-commit config assembled from pre-commit-setup fragments + the Python layer
 - [ ] placeholder pass done; `grep -rF '{{'` shows only `${{ }}` / Tera hits
 - [ ] `uv python pin` + `uv add --dev pytest ruff pyrefly pre-commit` + `uv sync`; `.python-version` and `uv.lock` committed
-- [ ] LICENSE written; all `<!-- DELETE/KEEP -->` markers resolved; `git check-ignore` invariants verified
+- [ ] LICENSE written; all `<!-- DELETE/KEEP -->` markers resolved; agent-docs-setup run; `git check-ignore` invariants verified
 - [ ] `pre-commit autoupdate --freeze` run; action pins checked
 - [ ] ruff + pyrefly + pytest green; hooks installed (pre-commit **and** commit-msg); first commit conventional
 - [ ] library: wheel built and validated in an isolated env
