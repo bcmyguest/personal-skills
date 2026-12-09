@@ -76,4 +76,4 @@ Nothing is posted on the PR in this step, in either mode.
 ## 6. Modes
 
 - **feedback** (default): stop after step 5. Post no comment, review, or reply anywhere on the PR.
-- **babysit**: after step 4 — before waiting for answers — post the findings on the PR: one inline comment per finding at its `file:line` with the patch in a fenced `diff` block, and one top-level comment with the verdict. Mark each comment's body `judge-pr:` and keep items one to two sentences. Then run the `babysit-pr` skill on the PR and let it work through its own rules from there.
+- **babysit**: after step 4 — before waiting for answers — post the findings on the PR: one inline comment per finding at its `file:line` with the patch in a fenced `diff` block, and one top-level comment with the verdict. Mark each comment's body `judge-pr:`, end it with the by-line `<sub>Made by Agent</sub>` (never the model or tool name), and keep items one to two sentences. Then run the `babysit-pr` skill on the PR and let it work through its own rules from there.
