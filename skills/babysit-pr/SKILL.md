@@ -61,15 +61,15 @@ Done when every open thread and every failed job has a bucket.
 1. Check out the PR branch. Fix all batch items, one commit per related group, as new commits on top; reviewers re-read a diff, so keep history they have seen.
 2. Run the project's tests, lint, and type check.
 3. Push. A plain push suffices on this branch when you only added commits.
-4. Reply on each addressed thread, then resolve it. The reply is one line on what changed plus the commit SHA, a blank line, then a footer in small type that names the agent you are and how to escalate:
+4. Reply on each addressed thread, then resolve it. The reply is one line on what changed plus the commit SHA, a blank line, then a footer in small type with the by-line and how to escalate:
 
    ```markdown
    Renamed to fetch_page in abc1234.
 
-   <sub>Claude · Disagree? Thumbs-down this reply or answer `human` to escalate.</sub>
+   <sub>Made by Agent · Disagree? Thumbs-down this reply or answer `human` to escalate.</sub>
    ```
 
-   For a tiny fix, `Addressed.` plus the footer is enough. Name Claude, Codex, or whichever agent is running. On a forge that renders no HTML in comments, write the footer as a plain last line.
+   For a tiny fix, `Addressed.` plus the footer is enough. Write `Made by Agent`, never the model or tool name. On a forge that renders no HTML in comments, write the footer as a plain last line.
 5. For a "no change" thread, reply with the reason and the same footer, and leave it open for the reviewer.
 6. Name no person as the owner of a decision in a reply. A choice that is still open is "the engineers' decision", and one already made is "the engineers decided"; reviewers read the reply as the team's position.
 
@@ -134,4 +134,3 @@ End the watch at the first of:
 - **cap**: 24 hours since the first pass, or 15 passes.
 
 On an idle or cap stop, post nothing on the PR. Send a final report: the PR's state, the open roundup questions, the jobs still failing, and the command to resume (`/babysit-pr <pr-link>`). Stop every background poll you started.
-
