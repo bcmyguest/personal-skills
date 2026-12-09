@@ -23,7 +23,13 @@ Map the open choices as a tree, ask every unblocked one at once, record the answ
 
 ## Deliverable
 
-The questions and their answers, in the order a reader needs them. Each entry gives the question, the answer and its reason, and the options considered with what each would have cost. Open with what the work is and why, not with how it was decided: no status line, round numbers, dates, or decision table. Then the plan that follows from the answers.
+A summary of what was decided, written for a reader who was not in the conversation, so they need not replay it:
+
+- **Each costly-to-reverse decision** (a dependency, data model, storage, vendor, data policy) gets its own ADR, following the repository's ADR template when it has one: context, drivers, options scored on the drivers, the decision, consequences, cost.
+- **Smaller, easily reversed choices** are short notes inside the ADR they belong to, not ADRs or sections of their own.
+- **The plan** says what gets built, in order, and links to the ADRs instead of repeating them.
+
+Leave out how the decisions were reached. Rounds, dates per question, and a list of every question asked give the reader no new information.
 
 ## Boundaries
 
@@ -31,7 +37,7 @@ Plan only. Implementation waits for the decisions it depends on, and nothing els
 
 ## Next
 
-- `independent-review` (suggested): the questions and answers, for a fresh-context read.
-- `to-spec` (suggested): the questions and answers, when the work needs a written spec.
+- `independent-review` (suggested): the ADRs and plan, for a fresh-context read.
+- `to-spec` (suggested): the ADRs and plan, when the work needs a written spec.
 
 Downstream of that, `to-spec` hands a spec to `to-tickets`, whose tickets run in `wteam` or, for one-off work, `implement`.
