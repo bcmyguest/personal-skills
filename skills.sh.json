@@ -4,9 +4,10 @@
   "groupings": [
     {
       "title": "Changes",
-      "description": "Audit an agent-written diff for overreach, port selected work across branches, match a UI to its design, and land exactly the intended change.",
+      "description": "Audit an agent-written diff for overreach, prune dead and verbose code, port selected work across branches, match a UI to its design, and land exactly the intended change.",
       "skills": [
         "audit-agent-diff",
+        "prune-code",
         "port-changes",
         "match-ui-to-reference",
         "land-change"

@@ -24,7 +24,7 @@ other machines or in ticket systems. Treat the method skills as a first cut on t
 | Experiments | Split into `plan-experiment` (no spend) and `run-experiment` (spend within the plan) |
 | Diff audit versus landing | Two skills: `audit-agent-diff` reports, `land-change` performs external actions |
 | When to ask the user | Only before steps that are costly to reverse, paid, destructive, or scope-changing |
-| Style and personal preferences | Live in bcmyguest/claude-memory, with `writing-with-clarity`; not in method skills |
+| Style and personal preferences | Writing rules live in bcmyguest/claude-memory, with `writing-with-clarity`. Code-taste rules ship with `prune-code` in `references/code-taste.md`, so `judge-pr` and `babysit-pr` load the same file (changed December 2026) |
 | Slice orchestration | No skill: bcmyguest/wteam does it and appears as an external node |
 | Independent review | Thin host-neutral skill; its wteam phase (`artifact-review`) ships as phase and role files in `wteam/phases/` and `wteam/roles/`, not as wteam code |
 | Agent-pipeline tuning | Folded into wteam's `refine` skill, generalised beyond wteam runs |
@@ -33,6 +33,22 @@ other machines or in ticket systems. Treat the method skills as a first cut on t
 | Multi-step teams | One worker node per step (wteam steps); the ticket commits once after the last step. A worker step may set `continue=true` to keep the previous step's session while it fits; reviewers always run as separate agents |
 | Decisions inside a team | The `decide` step asks its round by `wteam block`; answers return as a `wteam requeue --note`, which resumes the same step |
 | Team node prompts | wteam appends a node's `prompt=` to the agent's role prompt, keeping the verdict protocol |
+
+## prune-code (December 2026)
+
+Evidence: the owner's PR review comments and session requests (October to December 2026), the owner's 2020-2022 repositories, and published prior art on refactoring agents and dead-code detection. The evidence stays private; `code-taste.md` keeps only portable, generic rules.
+
+| Question | Decision |
+| --- | --- |
+| Where taste rules live | One file, `skills/prune-code/references/code-taste.md`, loaded by `prune-code`, `judge-pr` and `babysit-pr` |
+| Prose or checks | Every rule a machine can check becomes a check: ruff selections, ast-grep rules and oncebitten rules, shipped as templates in `skills/prune-code/checks/`. The rest stay judge rules |
+| Installing checks | Into a target repository only with approval, since they change its lint config and gate. oncebitten itself installs and updates through its plugin's version-pinned launcher, without asking |
+| Skill shape | One skill with four categories (dead, verbose, hand-rolled, structure); structure needs approval of one chosen candidate |
+| Flow | Survey with Strong / Worth exploring / Speculative ratings, then stop. After approval: one branch per category (stacked where the forge allows), or the given PR's branch; one item per commit |
+| Dead-code tools | Nominate only. Each removal needs a dynamic-use search and a reviewer subagent that repeats it |
+| Rule pruning | A ledger in the target repository counts accepted and rejected findings per rule; noisy rules are retired |
+
+The conflict resolutions in `code-taste.md` ("Resolved conflicts") are first guesses, pending the owner's review: split into modules rather than private-helper chains; no nested functions; unreferenced code goes freely while tests, features and routes need approval; variation as data; a project dependency before a new one; one-line why-comments; vendored and generated files exempt; merged settings rather than one env var per number; PR size warns at 1,000 and blocks at 2,000 changed lines.
 
 ## Tests
 

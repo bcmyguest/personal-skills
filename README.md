@@ -24,11 +24,12 @@ from bcmyguest/personal-skills."
 
 ### Changes
 
-Audit an agent-written diff for overreach, port selected work across branches, match a UI to its design, and land exactly the intended change.
+Audit an agent-written diff for overreach, prune dead and verbose code, port selected work across branches, match a UI to its design, and land exactly the intended change.
 
 | Skill | What |
 |-------|------|
 | `audit-agent-diff` | Check an agent-written diff for overreach before it lands |
+| `prune-code` | Survey dead, verbose, hand-rolled and misplaced code; cut approved items one commit each. Ships the code-taste rules and checks |
 | `port-changes` | Bring selected work across branches, PRs, or archives |
 | `match-ui-to-reference` | Converge a UI on a design through numbered deltas and screenshots |
 | `land-change` | Commit, push, PR, and merge exactly the intended change |
@@ -206,6 +207,7 @@ skills/                          # portable agent skills — one folder per skil
   assign-mr-reviewers/       SKILL.md + scripts/
   babysit-pr/                SKILL.md + FORGES.md
   judge-pr/                  SKILL.md
+  prune-code/                SKILL.md + references/code-taste.md (shared taste rules) + checks/ (ruff, oncebitten) + scripts/
   react-ts-setup/            SKILL.md + references/
   rust-setup/                SKILL.md + templates/
   senior-frontend-refactor/  SKILL.md
@@ -234,6 +236,7 @@ DECISIONS.md                     # why the method skills look the way they do
 python3 skills/show-me/scripts/test_permalink.py           # forge parsing, link shapes, no-link reasons
 node --test skills/sketch-it/scripts/test_diagram.mjs      # Mermaid parse errors, node cap, HTML output
 node --test skills/sketch-it/scripts/test_page.mjs         # page spec, layout, inlined Mermaid
+python3 skills/prune-code/scripts/test_checks.py           # each ast-grep check fires on bad, not on fixed
 ```
 
 ## License
