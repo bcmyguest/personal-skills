@@ -1,0 +1,6 @@
+id = "ts-no-explicit-any"
+description = "Type every value; use a named type or unknown plus a parser instead of any (code-taste S9)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "typescript"

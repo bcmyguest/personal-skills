@@ -1,0 +1,6 @@
+id = "py-nested-conditional"
+description = "Write a nested conditional expression as an if statement, a match, or a lookup (code-taste V3)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

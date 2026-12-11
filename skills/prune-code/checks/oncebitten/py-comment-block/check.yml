@@ -1,0 +1,13 @@
+id: py-comment-block
+language: python
+severity: error
+message: "V5: three or more comment lines in a row; keep one line of why and move the rest to docs or an ADR."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: comment
+  follows:
+    kind: comment
+  precedes:
+    kind: comment

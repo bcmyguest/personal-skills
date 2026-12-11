@@ -1,0 +1,6 @@
+id = "py-constant-return"
+description = "Delete a function that only returns True or False and inline the branch it guards (code-taste D2)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

@@ -1,0 +1,22 @@
+id: py-constants-first
+language: python
+severity: error
+message: "S3: move this module constant above the first function or class."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: expression_statement
+  inside:
+    kind: module
+  has:
+    kind: assignment
+    has:
+      field: left
+      regex: ^[A-Z][A-Z0-9_]*$
+  follows:
+    stopBy: end
+    any:
+      - kind: function_definition
+      - kind: class_definition
+      - kind: decorated_definition

@@ -1,0 +1,6 @@
+id = "ts-nested-ternary"
+description = "Write a nested ternary as early returns, a lookup, or a component (code-taste V3)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "typescript"

@@ -1,0 +1,6 @@
+id = "py-init-defs"
+description = "Keep __init__.py to imports and __all__; put definitions in a named module (code-taste S2)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

@@ -1,0 +1,17 @@
+id: py-init-defs
+language: python
+severity: error
+message: "S2: move this definition out of __init__.py into a module named for what it does."
+files:
+  - "**/__init__.py"
+  - "**/fixtures/*.py"
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  any:
+    - kind: function_definition
+    - kind: class_definition
+    - kind: decorated_definition
+  inside:
+    kind: module

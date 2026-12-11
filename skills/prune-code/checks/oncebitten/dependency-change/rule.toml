@@ -1,0 +1,12 @@
+id = "dependency-change"
+description = "A new dependency is proposed and approved before it lands; prefer a library the project already has (code-taste L1)."
+mode = "steer"
+status = "proposed"
+engine = "steer"
+
+[steer]
+action = "inform"
+message = "Does this edit add a dependency? Use a library the project already has when one covers the need. A new one needs approval: name it, what it replaces, and its maintenance status (code-taste L1)."
+
+[steer.trigger]
+paths = ["**/pyproject.toml", "**/requirements*.txt", "**/package.json", "**/Cargo.toml", "**/go.mod"]

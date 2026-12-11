@@ -1,0 +1,6 @@
+id = "py-nested-function"
+description = "Define functions at module or class level; pass state explicitly instead of closing over it (code-taste V2)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

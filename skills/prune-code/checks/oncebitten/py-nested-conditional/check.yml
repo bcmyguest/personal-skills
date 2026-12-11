@@ -1,0 +1,16 @@
+id: py-nested-conditional
+language: python
+severity: error
+message: "V3: unnest this conditional expression; use an if statement, match, or a lookup."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: conditional_expression
+  any:
+    - has:
+        kind: conditional_expression
+    - has:
+        kind: parenthesized_expression
+        has:
+          kind: conditional_expression

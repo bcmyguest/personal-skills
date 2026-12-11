@@ -1,0 +1,18 @@
+id: py-nested-function
+language: python
+severity: error
+message: "V2: move the nested function to module level, a class, or a pydantic model; pass state explicitly. Decorator wrappers using functools.wraps are exempt."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: function_definition
+  inside:
+    kind: function_definition
+    stopBy: end
+  not:
+    inside:
+      kind: decorated_definition
+      has:
+        kind: decorator
+        regex: wraps
