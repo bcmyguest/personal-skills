@@ -13,3 +13,11 @@ repos:
       - id: check-added-large-files  # block accidental large blobs
       - id: check-merge-conflict     # block leftover conflict markers
       - id: check-case-conflict      # catch case-insensitive filename clashes
+  - repo: local
+    hooks:
+      - id: code-taste-copies        # judge-pr and babysit-pr ship prune-code's taste rules verbatim
+        name: code-taste copies match prune-code
+        language: system
+        pass_filenames: false
+        files: code-taste\.md$
+        entry: scripts/check-taste-copies.sh

@@ -38,7 +38,7 @@ Spawn a fresh subagent — never judge in this session, you have context that bi
 Give the subagent, and nothing else from this conversation:
 
 - The repository path, the base branch, and the full diff. It may read the surrounding code, tests, and repo docs; it is read-only.
-- The taste rules in `prune-code/references/code-taste.md` (a sibling skill folder), when present. A finding that breaks one cites its id; repo conventions win over it.
+- The taste rules in this skill's `references/code-taste.md`. A finding that breaks one cites its id; repo conventions win over it.
 - The task, in these terms:
 
   > Review this PR. Return:

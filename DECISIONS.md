@@ -40,7 +40,7 @@ Evidence: the owner's PR review comments and session requests (October to Decemb
 
 | Question | Decision |
 | --- | --- |
-| Where taste rules live | One file, `skills/prune-code/references/code-taste.md`, loaded by `prune-code`, `judge-pr` and `babysit-pr` |
+| Where taste rules live | `skills/prune-code/references/code-taste.md` is the source; `judge-pr` and `babysit-pr` ship identical copies in their own `references/`, because `npx skills update` updates only installed skills and a sibling-folder path breaks where `prune-code` is absent. `scripts/check-taste-copies.sh` (a pre-commit hook) fails when a copy differs |
 | Prose or checks | Every rule a machine can check becomes a check: ruff selections, ast-grep rules and oncebitten rules, shipped as templates in `skills/prune-code/checks/`. The rest stay judge rules |
 | Installing checks | Into a target repository only with approval, since they change its lint config and gate. oncebitten itself installs and updates through its plugin's version-pinned launcher, without asking, and only for that step: the survey needs ast-grep alone |
 | Skill shape | One skill with four categories (dead, verbose, hand-rolled, structure); structure needs approval of one chosen candidate |

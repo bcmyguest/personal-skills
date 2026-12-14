@@ -205,9 +205,9 @@ skills/                          # portable agent skills — one folder per skil
   use-template/              SKILL.md
   watchlist/                 SKILL.md
   assign-mr-reviewers/       SKILL.md + scripts/
-  babysit-pr/                SKILL.md + FORGES.md
-  judge-pr/                  SKILL.md
-  prune-code/                SKILL.md + references/code-taste.md (shared taste rules) + checks/ (ruff, oncebitten) + scripts/
+  babysit-pr/                SKILL.md + FORGES.md + references/code-taste.md (copy)
+  judge-pr/                  SKILL.md + references/code-taste.md (copy)
+  prune-code/                SKILL.md + references/code-taste.md (source of the taste rules) + checks/ (ruff, oncebitten) + scripts/
   react-ts-setup/            SKILL.md + references/
   rust-setup/                SKILL.md + templates/
   senior-frontend-refactor/  SKILL.md
