@@ -1,4 +1,5 @@
 # Merge into the target's pyproject.toml; keep its existing select and add these with extend-select.
+# Survey without merging: python ../../scripts/ruff_survey.py <paths> passes these as --select and --config overrides.
 [tool.ruff]
 extend-exclude = ["**/vendor/**", "**/generated/**", "**/*_pb2.py"]
 

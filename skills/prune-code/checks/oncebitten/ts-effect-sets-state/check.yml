@@ -1,5 +1,5 @@
 id: ts-effect-sets-state
-language: tsx
+language: typescript
 severity: error
 message: "S8: this effect only sets state; compute the value during render or with useMemo."
 ignores:

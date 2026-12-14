@@ -15,3 +15,30 @@ def logged(func):
         return func(*args, **kwargs)
 
     return wrapper
+
+
+def fetch(retry, statement):
+    def read():
+        return statement.run()
+
+    return retry(read)
+
+
+def submit(pool, rows):
+    def job():
+        return len(rows)
+
+    return pool.submit(fn=job)
+
+
+def tool_factory(name):
+    def tool(query):
+        return f"{name}: {query}"
+
+    return tool
+
+
+def register(app):
+    @app.get("/health")
+    def health():
+        return "ok"

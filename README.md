@@ -236,7 +236,7 @@ DECISIONS.md                     # why the method skills look the way they do
 python3 skills/show-me/scripts/test_permalink.py           # forge parsing, link shapes, no-link reasons
 node --test skills/sketch-it/scripts/test_diagram.mjs      # Mermaid parse errors, node cap, HTML output
 node --test skills/sketch-it/scripts/test_page.mjs         # page spec, layout, inlined Mermaid
-python3 skills/prune-code/scripts/test_checks.py           # each ast-grep check fires on bad, not on fixed
+python3 skills/prune-code/scripts/test_checks.py           # each check fires on bad, not on fixed or corpus (needs ast-grep, ruff)
 ```
 
 ## License

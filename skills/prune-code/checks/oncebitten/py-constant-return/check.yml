@@ -7,6 +7,10 @@ ignores:
   - "**/generated/**"
 rule:
   kind: function_definition
+  not:
+    has:
+      field: name
+      regex: ^__\w+__$
   has:
     field: body
     all:

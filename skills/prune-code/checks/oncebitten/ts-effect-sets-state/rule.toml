@@ -3,4 +3,4 @@ description = "Derive state during render instead of copying it in a useEffect (
 mode = "block"
 status = "proposed"
 engine = "ast-grep"
-language = "tsx"
+language = "typescript"

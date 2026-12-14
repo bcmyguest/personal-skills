@@ -7,7 +7,10 @@ ignores:
   - "**/generated/**"
 rule:
   kind: comment
-  follows:
-    kind: comment
+  not:
+    follows:
+      kind: comment
   precedes:
     kind: comment
+    precedes:
+      kind: comment

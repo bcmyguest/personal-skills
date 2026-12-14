@@ -7,7 +7,12 @@ ignores:
   - "**/generated/**"
 rule:
   kind: comment
-  follows:
-    kind: comment
+  not:
+    any:
+      - follows:
+          kind: comment
+      - regex: "^#:"
   precedes:
     kind: comment
+    precedes:
+      kind: comment

@@ -1,0 +1,14 @@
+id: tsx-effect-sets-state
+language: tsx
+severity: error
+message: "S8: this effect only sets state; compute the value during render or with useMemo."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  any:
+    - pattern: useEffect(() => { $SET($$$ARGS) }, $DEPS)
+    - pattern: useEffect(() => { $SET($$$ARGS); }, $DEPS)
+constraints:
+  SET:
+    regex: ^set[A-Z]
