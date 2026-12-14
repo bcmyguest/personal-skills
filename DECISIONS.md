@@ -42,13 +42,15 @@ Evidence: the owner's PR review comments and session requests (October to Decemb
 | --- | --- |
 | Where taste rules live | One file, `skills/prune-code/references/code-taste.md`, loaded by `prune-code`, `judge-pr` and `babysit-pr` |
 | Prose or checks | Every rule a machine can check becomes a check: ruff selections, ast-grep rules and oncebitten rules, shipped as templates in `skills/prune-code/checks/`. The rest stay judge rules |
-| Installing checks | Into a target repository only with approval, since they change its lint config and gate. oncebitten itself installs and updates through its plugin's version-pinned launcher, without asking |
+| Installing checks | Into a target repository only with approval, since they change its lint config and gate. oncebitten itself installs and updates through its plugin's version-pinned launcher, without asking, and only for that step: the survey needs ast-grep alone |
 | Skill shape | One skill with four categories (dead, verbose, hand-rolled, structure); structure needs approval of one chosen candidate |
 | Flow | Survey with Strong / Worth exploring / Speculative ratings, then stop. After approval: one branch per category (stacked where the forge allows), or the given PR's branch; one item per commit |
 | Dead-code tools | Nominate only. Each removal needs a dynamic-use search and a reviewer subagent that repeats it |
 | Rule pruning | A ledger in the target repository counts accepted and rejected findings per rule; noisy rules are retired |
 
-The conflict resolutions in `code-taste.md` ("Resolved conflicts") are first guesses, pending the owner's review: split into modules rather than private-helper chains; no nested functions; unreferenced code goes freely while tests, features and routes need approval; variation as data; a project dependency before a new one; one-line why-comments; vendored and generated files exempt; merged settings rather than one env var per number; PR size warns at 1,000 and blocks at 2,000 changed lines.
+The conflict resolutions in `code-taste.md` ("Resolved conflicts") are first guesses, pending the owner's review: split into modules rather than private-helper chains; no nested helpers (closures passed to a call, returned or decorated stay); unreferenced code goes freely while tests, features and routes need approval; variation as data; a project dependency before a new one; one-line why-comments; vendored and generated files exempt; merged settings rather than one env var per number; PR size warns at 1,000 and blocks at 2,000 changed lines.
+
+The first field report, a repository-mode survey of one production repository, corrected the checks: ruff runs the fragment's codes with `--select` on top of the repo's config; every TypeScript rule has a `tsx-*` twin; `py-comment-block` fires once per block; `py-nested-function` fires only on helpers the enclosing function calls; `py-constant-return` and `py-constants-first` lost their false positives. It also added D6 (documented but unwired code), the open-PR column, and the Strong rating for nominated and judge-only candidates.
 
 ## Tests
 

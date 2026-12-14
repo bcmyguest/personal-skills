@@ -6,13 +6,14 @@ The templates in `../checks/` enforce the **check** rules of `code-taste.md`. Ru
 
 | Tool | Command (from the target repository) |
 |---|---|
-| ruff | `ruff check --no-fix --output-format concise --config <skill>/checks/ruff/pyproject.toml <paths>` |
-| ast-grep | `ast-grep scan --rule <skill>/checks/oncebitten/<id>/check.yml <paths>`, once per rule with a `check.yml`; `uvx --from ast-grep-cli ast-grep` when it is not installed |
-| pr-size | run the `command` from `checks/oncebitten/pr-size/rule.toml` in the repository root |
-| vulture | `uvx vulture --min-confidence 80 <package>`; candidates only |
-| knip, jscpd, deptry | `npx knip`, `npx jscpd --min-tokens 50 <src>`, `uvx deptry .`; candidates only |
+| ruff | `python <skill>/scripts/ruff_survey.py <paths>`: the fragment's codes and settings as `--select` and `--config key = value` on top of the repo's config. Never pass the fragment as `--config <file>`: ruff 0.17 then adds its default rules and drops the repo's line length, `src` and per-file ignores. `--select` also resets the repo's `ignore`; a code the repo ignores on purpose is a repo rule that wins |
+| ast-grep | `ast-grep scan --rule <skill>/checks/oncebitten/<id>/check.yml <paths>`, once per rule with a `check.yml`; `uvx --from ast-grep-cli ast-grep` when it is not installed. A rule scans only its language's files: `ts-*` rules read `.ts`, `tsx-*` rules read `.tsx`, so run both |
+| pr-size, existing-test-edit, dependency-change | PR mode only. `pr-size`: run the `command` from its `rule.toml` in the repository root. The other two are steer rules: match the PR's changed files against their `[steer.trigger] paths` |
+| vulture | `uvx vulture --min-confidence 60 <package>`; candidates only. 80 misses most real dead functions, and 60 is noisy, so the dynamic-use search decides |
+| deptry | `uv run --frozen --with deptry python -m deptry . --known-first-party <package>`, inside the project venv; `uvx deptry .` outside it reports hundreds of false issues |
+| knip, jscpd | through the repo's package runner (`pnpm dlx` in a pnpm repo, else `npx`): `knip --reporter compact`, `jscpd --min-tokens 50 <src>`; candidates only |
 
-All are free and local. Skip a tool the stack does not use, and say which ran.
+All are free and local. Skip a tool the stack does not use, and say which ran. On Windows, where an endpoint policy blocks new `.exe` launchers, run a Python tool as `python -m <tool>`, or run the tools in a Linux container.
 
 ## Install into a repository
 
@@ -36,7 +37,7 @@ Ask first, listing the files each step changes. Then:
 
 ## Keep oncebitten installed and current
 
-Install and update without asking; this touches the agent host, not the repository. The mechanism is oncebitten's own (`docs/install.md`, section "How the plugins work"):
+Needed to install the checks (step 6), not for a survey. Install and update without asking; this touches the agent host, not the repository. The mechanism is oncebitten's own (`docs/install.md`, section "How the plugins work"):
 
 - **Agent host**: install the oncebitten plugin when `oncebitten --version` fails. Claude Code: `claude plugin marketplace add bcmyguest/oncebitten` then `claude plugin install oncebitten@oncebitten`; Codex, Copilot CLI, Cursor and pi have their own lines in `docs/install.md`, section "Agent plugins". The plugin ships a version-pinned launcher. Its `SessionStart` hook runs the launcher once, which downloads the matching release binary with a SHA-256 check and never blocks the session.
 - **Updates**: run `claude plugin update oncebitten@oncebitten` (in a session, `/plugin marketplace update oncebitten`), or turn on auto-update for the marketplace under Marketplaces in `/plugin`. The new launcher pins the new version and the next `SessionStart` downloads it.

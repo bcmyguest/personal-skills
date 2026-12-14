@@ -18,7 +18,7 @@ Find what the code no longer needs and what is longer than it should be, prove e
 The argument names it:
 
 - **A PR link or number**: that PR. Work on its head branch (a separate worktree with uncommitted work in the tree). Scope: the files the PR changes.
-- **A repository path**: that repository. Scope: the whole tree, hot spots first (`git log --since=6.months --format= --name-only | sort | uniq -c | sort -rn | head -30`).
+- **A repository path**: that repository. Scope: the whole tree, hot spots first (`git log --since=6.months --format= --name-only | grep -Fxf <(git ls-files) | sort | uniq -c | sort -rn | head -30`; the filter drops paths that no longer exist).
 - **Nothing**: the open PR whose head is the current branch; with none, the current repository.
 
 Pick the forge CLI from the remote host as `babysit-pr` does (`gh`, `glab`, `az repos`).
@@ -26,10 +26,10 @@ Pick the forge CLI from the remote host as `babysit-pr` does (`gh`, `glab`, `az 
 ## 2. Prepare
 
 1. Read `references/code-taste.md` and the repo's own instructions (AGENTS.md, CLAUDE.md, lint config). Repo instructions win over a taste rule; say which.
-2. Make sure oncebitten is installed and current; install it without asking, as in [`references/checks.md`](references/checks.md#keep-oncebitten-installed-and-current).
-3. Run the repo's tests, lint and type check once. Record what fails before you touch anything.
-4. Run the check templates from the skill folder, without installing them ([`references/checks.md`](references/checks.md#run-without-installing)): ruff, the ast-grep rules, `pr-size`, and the dead-code nominators (vulture, knip, deptry, jscpd) that fit the stack.
-5. List vendored and generated paths; they are exempt from every phase.
+2. Run the repo's tests, lint and type check once. Record what fails before you touch anything.
+3. Run the check templates from the skill folder, without installing them ([`references/checks.md`](references/checks.md#run-without-installing)): ruff, the ast-grep rules, and the dead-code nominators (vulture, knip, deptry, jscpd) that fit the stack. The survey needs ast-grep, not oncebitten. In PR mode only, also run `pr-size`, and match the PR's changed files against the path globs of `existing-test-edit` and `dependency-change`; a repository has no diff for them.
+4. List vendored, generated and registry-installed paths (Scope in `code-taste.md`); they are exempt from every phase.
+5. List the open PRs and the files each changes (`gh pr list`, or `git diff --name-only <base>...<branch>` per branch).
 
 ## 3. Survey, then stop
 
@@ -37,20 +37,22 @@ Build one report with four sections, one per category:
 
 | Category | Rules | Typical evidence |
 |---|---|---|
-| Dead code | D1-D5 | nominator output plus the dynamic-use search |
+| Dead code | D1-D6 | nominator output plus the dynamic-use search |
 | Verbose code | V1-V7 | check output, line counts before and after |
 | Hand-rolled code | L1-L6 | the library or the project dependency that covers it |
 | Structure | S1-S10 | duplicates, misplaced code, import graph |
 
-For each candidate give: a number, the rule id, `file:line`, the evidence, the lines it saves, and a rating:
+For each candidate give: a number, the rule id, `file:line`, the evidence, the lines it saves, a rating, and the open PRs that edit its file:
 
-- **Strong**: a check fired and the evidence holds; no behaviour changes.
+- **Strong**: no behaviour changes, and one of: a check fired; a nominator (vulture, knip, deptry, jscpd) flagged it and the dynamic-use search found no use; for a judge-only rule, the report quotes the proof (the duplicate it repeats, the library call that replaces it, every caller of the code).
 - **Worth exploring**: the rule fits, but the change needs a design choice or touches a public surface.
 - **Speculative**: a judgement call; say what would confirm it.
 
 Rules for the survey:
 
-- **Dead-code tools only nominate.** Static "unused" verdicts are mostly wrong on dynamic code: one study found 113 of 123 "unreachable" Python functions did run. For every removal candidate, search for dynamic use (string references, registries, entry points, `getattr`, decorators, templates, config, docs) and record the search and its result.
+- **Dead-code tools only nominate.** Static "unused" verdicts are mostly wrong on dynamic code: one study found 113 of 123 "unreachable" Python functions did run. For every removal candidate, search for dynamic use (string references, registries, entry points, `getattr`, decorators, templates, config, hook configs such as `.pre-commit-config.yaml` and `prek.toml`, docs) and record the search and its result. Check re-exports through `__init__.py` and `__all__` too: they hide dead code from vulture.
+- **Docs or tests claim it, nothing calls it** (D6): report "remove or wire", never a plain cut, and get approval.
+- **An open PR edits the file**: defer the candidate, or name the PR and coordinate with its author before cutting.
 - A category with nothing to cut says "nothing found". Do not pad.
 - Structure lists candidates only; the user picks at most one per run.
 - Flag anything that removes a test or a user-facing feature, adds a dependency, or changes a public API: each needs its own approval.
@@ -89,7 +91,7 @@ Push nothing until the user says so.
 
 ## 6. Install the checks (with approval)
 
-Installing changes the repo's lint config and gate, so ask first and list the files. Then follow [`references/checks.md`](references/checks.md#install-into-a-repository): merge the ruff fragment, copy the wanted oncebitten rules, prove them with `oncebitten replay`, activate, baseline today's violations, and pin the gate in `.pre-commit-config.yaml`. Commit it as its own change, on its own branch in repository mode.
+Installing changes the repo's lint config and gate, so ask first and list the files. Make sure oncebitten is installed and current ([`references/checks.md`](references/checks.md#keep-oncebitten-installed-and-current)). Then follow [`references/checks.md`](references/checks.md#install-into-a-repository): merge the ruff fragment, copy the wanted oncebitten rules, prove them with `oncebitten replay`, activate, baseline today's violations, and pin the gate in `.pre-commit-config.yaml`. Commit it as its own change, on its own branch in repository mode.
 
 ## 7. Report
 
