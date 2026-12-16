@@ -1,0 +1,35 @@
+# Merge into the target's pyproject.toml; keep its existing select and add these with extend-select.
+# Survey without merging: python ../../scripts/ruff_survey.py <paths> passes these as --select and --config overrides.
+[tool.ruff]
+extend-exclude = ["**/vendor/**", "**/generated/**", "**/*_pb2.py"]
+
+[tool.ruff.lint]
+extend-select = [
+  "F401",    # D1 unused import
+  "F811",    # S1 redefined name
+  "F841",    # D1 unused local
+  "ERA001",  # D4 commented-out code
+  "C901",    # V1 complexity
+  "PLR0912", # V1 too many branches
+  "PLR0915", # V1 too many statements
+  "PLR2004", # S5 magic value; nominates candidates for settings
+  "E402",    # S3 import below code
+  "PLC0415", # S3 import inside a function
+  "TID251",  # L4 banned APIs below
+  "SIM",     # V3 simplifiable branches
+  "UP",      # V1 outdated syntax
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-branches = 12
+max-statements = 50
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pandas".msg = "L4: use pyarrow or NumPy; pandas needs a stated reason."
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["PLR2004"]
+"**/test_*.py" = ["PLR2004"]

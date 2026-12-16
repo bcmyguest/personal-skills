@@ -1,0 +1,18 @@
+id: py-dict-return
+language: python
+severity: error
+message: "L3: return a pydantic model, dataclass, or pyarrow table instead of a hand-built dict."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: dictionary
+  all:
+    - inside:
+        kind: return_statement
+    - inside:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: return_type
+          regex: ^(dict|Dict)\b

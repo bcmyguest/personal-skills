@@ -1,0 +1,18 @@
+id = "pr-size"
+description = "Warn at 1,000 and block at 2,000 changed lines against the base, lockfiles, generated and vendored files excluded (code-taste P1)."
+mode = "block"
+status = "proposed"
+engine = "native"
+# Optional argument: a numstat file to count instead of the git diff (used by the fixtures).
+command = ["sh", "-c", '''
+if [ -n "$1" ]; then stat=$(cat "$1"); else
+  base=$(git merge-base HEAD origin/HEAD 2>/dev/null || git merge-base HEAD origin/main) || exit 2
+  stat=$(git diff --numstat "$base" -- . ':(exclude)*.lock' ':(exclude)*package-lock.json' ':(exclude)*pnpm-lock.yaml' ':(exclude)*generated/*' ':(exclude)*vendor/*') || exit 2
+fi
+n=$(printf '%s\n' "$stat" | awk '$1 ~ /^[0-9]+$/ {s += $1 + $2} END {print s + 0}')
+if [ "$n" -ge 2000 ]; then echo "pr-size: $n changed lines; split this PR by change (P1 blocks at 2000)" >&2; exit 1; fi
+if [ "$n" -ge 1000 ]; then echo "pr-size: $n changed lines; consider splitting (P1 warns at 1000)" >&2; fi
+exit 0
+''', "pr-size"]
+fired_exit_codes = [1]
+fired_output_contains = "pr-size:"

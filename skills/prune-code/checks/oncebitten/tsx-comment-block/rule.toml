@@ -1,0 +1,6 @@
+id = "tsx-comment-block"
+description = "Keep comments to one line of why; move longer reasoning to docs or an ADR (code-taste V5)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "tsx"

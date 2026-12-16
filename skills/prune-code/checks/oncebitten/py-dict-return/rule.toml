@@ -1,0 +1,6 @@
+id = "py-dict-return"
+description = "Return a typed model (pydantic, dataclass, pyarrow) instead of a hand-built dict (code-taste L3)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

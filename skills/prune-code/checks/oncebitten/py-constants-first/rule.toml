@@ -1,0 +1,6 @@
+id = "py-constants-first"
+description = "Define module constants above functions and classes (code-taste S3)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

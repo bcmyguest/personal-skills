@@ -1,0 +1,6 @@
+id = "ts-effect-sets-state"
+description = "Derive state during render instead of copying it in a useEffect (code-taste S8)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "typescript"

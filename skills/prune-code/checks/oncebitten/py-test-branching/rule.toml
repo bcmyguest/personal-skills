@@ -1,0 +1,6 @@
+id = "py-test-branching"
+description = "Write one test per case instead of branching inside a test; parametrize when cases share a shape (code-taste P2)."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

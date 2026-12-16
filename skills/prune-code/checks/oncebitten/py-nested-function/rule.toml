@@ -1,0 +1,6 @@
+id = "py-nested-function"
+description = "Move a nested helper its enclosing function calls to module or class level; pass state explicitly (code-taste V2). Closures passed to a call, returned or decorated are exempt."
+mode = "block"
+status = "proposed"
+engine = "ast-grep"
+language = "python"

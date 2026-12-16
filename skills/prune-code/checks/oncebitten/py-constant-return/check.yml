@@ -1,0 +1,23 @@
+id: py-constant-return
+language: python
+severity: error
+message: "D2: this function always returns the same boolean; delete it and inline the branch it guards."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: function_definition
+  not:
+    has:
+      field: name
+      regex: ^__\w+__$
+  has:
+    field: body
+    all:
+      - has:
+          nthChild: 1
+          kind: return_statement
+          regex: ^return (True|False)$
+      - not:
+          has:
+            nthChild: 2

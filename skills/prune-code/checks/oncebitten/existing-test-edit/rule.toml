@@ -1,0 +1,12 @@
+id = "existing-test-edit"
+description = "An agent changes or deletes an existing test only with a stated reason and approval; new test files are fine (code-taste P2, D5)."
+mode = "steer"
+status = "proposed"
+engine = "steer"
+
+[steer]
+action = "inform"
+message = "Is this test file new? Add new tests freely. To weaken, rewrite or delete an existing test, stop: say why the old assertion is wrong and get approval first (code-taste P2)."
+
+[steer.trigger]
+paths = ["tests/**", "test/**", "**/test_*.py", "**/*_test.py", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx", "**/__snapshots__/**"]

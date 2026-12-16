@@ -1,0 +1,33 @@
+id: py-nested-function
+language: python
+severity: error
+message: "V2: move this helper to module level, a class, or a pydantic model; pass state explicitly."
+ignores:
+  - "**/vendor/**"
+  - "**/generated/**"
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: name
+        pattern: $F
+    - inside:
+        kind: function_definition
+        stopBy: end
+    - not:
+        inside:
+          kind: decorated_definition
+    - not:
+        inside:
+          kind: block
+          has:
+            stopBy: end
+            any:
+              - kind: argument_list
+                has: {kind: identifier, pattern: $F}
+              - kind: keyword_argument
+                has: {field: value, kind: identifier, pattern: $F}
+              - kind: return_statement
+                has: {kind: identifier, pattern: $F}
+              - kind: assignment
+                has: {field: right, kind: identifier, pattern: $F}

@@ -1,0 +1,17 @@
+id: py-test-branching
+language: python
+severity: error
+message: "P2: split this test per case or use pytest.mark.parametrize; a test body has no if."
+files:
+  - "**/test_*.py"
+  - "**/*_test.py"
+  - "**/tests/**/*.py"
+  - "**/fixtures/*.py"
+rule:
+  kind: if_statement
+  inside:
+    kind: function_definition
+    stopBy: end
+    has:
+      field: name
+      regex: ^test_
